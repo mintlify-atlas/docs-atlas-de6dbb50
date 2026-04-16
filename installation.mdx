@@ -1,0 +1,97 @@
+---
+title: "Install Obtainium on Android"
+description: "Download and install Obtainium from GitHub Releases, IzzyOnDroid, or F-Droid. Includes verification info and step-by-step sideload instructions."
+---
+
+Obtainium is distributed through three channels: GitHub Releases (the primary channel, always up to date), IzzyOnDroid (an F-Droid-compatible repository), and the official F-Droid repository. All three channels are free and require no account.
+
+<Tabs>
+  <Tab title="GitHub Releases">
+    GitHub Releases is the recommended installation method. It gives you the latest version as soon as it is published.
+
+    <Steps>
+      <Step title="Open the releases page">
+        Go to [github.com/ImranR98/Obtainium/releases](https://github.com/ImranR98/Obtainium/releases) in your Android browser.
+      </Step>
+      <Step title="Download the APK">
+        Under the latest release, tap the `.apk` asset to download it. The file is named `app-release.apk` or similar.
+      </Step>
+      <Step title="Allow installs from unknown sources">
+        When prompted, allow your browser (or Files app) to install apps from unknown sources. See the warning below for details.
+
+        <Warning>
+          Android blocks APK installation from sources other than the Play Store by default. You will be asked to grant "Install unknown apps" permission to the app you are using to open the APK (typically your browser or file manager). You can revoke this permission after installation is complete.
+        </Warning>
+      </Step>
+      <Step title="Install the APK">
+        Tap **Install** when the Android package installer appears. Obtainium will be available in your app drawer once installation finishes.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="IzzyOnDroid">
+    IzzyOnDroid is a curated F-Droid-compatible repository maintained by Izzy. You can install Obtainium through any F-Droid client that supports third-party repos.
+
+    <Steps>
+      <Step title="Add the IzzyOnDroid repo">
+        If you use the F-Droid client, add the IzzyOnDroid repo from [android.izzysoft.de/repo](https://android.izzysoft.de/repo). Most clients import it by scanning a QR code or pasting the URL.
+      </Step>
+      <Step title="Search for Obtainium">
+        Search for **Obtainium** in your F-Droid client. The package ID is `dev.imranr.obtainium`.
+      </Step>
+      <Step title="Install">
+        Tap **Install**. Your F-Droid client handles the download and installation.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="F-Droid">
+    Obtainium is available on the official F-Droid repository as the `fdroid` flavour. This build is functionally identical to the standard release.
+
+    <Steps>
+      <Step title="Open F-Droid">
+        Open the [F-Droid client](https://f-droid.org/) on your device. If you don't have it, download the client APK from f-droid.org first.
+      </Step>
+      <Step title="Search for Obtainium">
+        Search for **Obtainium**. The package ID for the F-Droid flavour is `dev.imranr.obtainium.fdroid`.
+      </Step>
+      <Step title="Install">
+        Tap **Install**. F-Droid verifies the package signature before installing.
+      </Step>
+    </Steps>
+
+    <Note>
+      The F-Droid flavour (`dev.imranr.obtainium.fdroid`) has a different package ID from the standard release (`dev.imranr.obtainium`). The two flavours cannot be installed alongside each other. However, thanks to [reproducible builds](https://f-droid.org/docs/Reproducible_Builds/), both flavours share the same signing certificate, so you can switch between them without losing your app data.
+    </Note>
+  </Tab>
+</Tabs>
+
+## Verifying the installation
+
+You can verify that the APK you installed is genuine using the following details.
+
+**Package ID**
+
+```
+dev.imranr.obtainium
+```
+
+**SHA-256 certificate hash**
+
+```
+B3:53:60:1F:6A:1D:5F:D6:60:3A:E2:F5:0B:E8:0C:F3:01:36:7B:86:B6:AB:8B:1F:66:24:3D:A9:6C:D5:73:62
+```
+
+This hash applies to both the standard release and the F-Droid flavour, because Obtainium uses reproducible builds — F-Droid rebuilds the app from source and the output matches the developer-signed APK exactly.
+
+**PGP public key**
+
+APK hashes published alongside each GitHub Release are signed with the developer's PGP key. You can look up the key on the Ubuntu keyserver:
+
+```
+contact@imranr.dev
+```
+
+Search at [keyserver.ubuntu.com](https://keyserver.ubuntu.com/pks/lookup?search=contact%40imranr.dev&fingerprint=on&op=index) to retrieve the full fingerprint and key material.
+
+## Next steps
+
+Once Obtainium is installed, follow the [quick start guide](/quickstart) to add your first app and configure background updates.

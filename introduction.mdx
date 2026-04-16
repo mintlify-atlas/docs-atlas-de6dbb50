@@ -1,0 +1,79 @@
+---
+title: "What is Obtainium? Android app updates from source"
+description: "Learn what Obtainium is, why it bypasses app stores, which platforms it supports, and what limitations to expect before you start."
+---
+
+Obtainium is a free, open-source Android app that lets you install and update other Android apps directly from their release pages. Instead of relying on an app store as an intermediary, Obtainium fetches APKs straight from the source — a GitHub release, a GitLab repository, an F-Droid repo, or one of many other supported platforms — and notifies you when a new version is available.
+
+## What it does
+
+Obtainium acts as a personal update manager for apps that live outside the Play Store. You add an app by pasting its source URL, and Obtainium takes care of the rest: detecting new releases, downloading the APK, and prompting you to install it. You can also configure background update checks so Obtainium polls your tracked apps automatically.
+
+Key capabilities:
+
+- **Install apps from source** — download and install APKs directly from GitHub Releases, GitLab, F-Droid, and dozens of other platforms.
+- **Track updates** — get notified when a new release is published, without waiting for an app store to propagate it.
+- **Background checking** — Obtainium can check for updates on a schedule and notify you without any manual action.
+- **Import and export** — back up your tracked app list and restore it on another device.
+
+## Key benefits
+
+<CardGroup cols={2}>
+  <Card title="No store delays" icon="bolt">
+    Updates appear as soon as the developer publishes a release, not days later after app store review.
+  </Card>
+  <Card title="Privacy" icon="shield">
+    No account required. Obtainium communicates only with the source platforms you configure.
+  </Card>
+  <Card title="Open source (GPL-3.0)" icon="code">
+    The full source code is on GitHub. You can inspect, fork, and contribute to the project.
+  </Card>
+  <Card title="No vendor lock-in" icon="lock-open">
+    Your app list is portable. Export it as JSON and import it anywhere Obtainium is installed.
+  </Card>
+</CardGroup>
+
+## Supported sources
+
+Obtainium supports more than 20 app sources across two categories:
+
+**Open-source and FOSS platforms**
+
+- GitHub, GitLab, Forgejo / Codeberg, SourceHut
+- F-Droid (official), third-party F-Droid repos, IzzyOnDroid
+
+**Other general platforms**
+
+- APKPure, Aptoide, Uptodown, Huawei AppGallery, Tencent App Store, vivo App Store (CN), RuStore, Farsroid, CoolApk, RockMods, LiteAPKs, APK4Free, Jenkins Jobs
+- APKMirror (track-only — see Limitations below)
+
+**App-specific and fallback**
+
+- Telegram App, Neutron Code
+- Direct APK link
+- HTML fallback — any page that contains links to APK files
+
+For a full breakdown of each source and its capabilities, see the [sources overview](/sources/overview).
+
+## Limitations
+
+<Note>
+  Some sources work by scraping HTML pages rather than using a structured API. These integrations can break silently when a website changes its layout. If an app stops updating, the source may have changed — check the [troubleshooting guide](/advanced/troubleshooting) for next steps.
+</Note>
+
+A few other things to be aware of:
+
+- **Track-only sources** — some sources (like APKMirror) do not allow direct APK downloads. Obtainium can still watch these sources for new versions and notify you, but you must install the app manually.
+- **Rate limits** — GitHub's public API has request limits. Adding a personal access token in **Settings** raises this limit significantly.
+- **Android-only** — Obtainium is an Android app and has no desktop or iOS counterpart.
+
+## Get started
+
+<CardGroup cols={2}>
+  <Card title="Install Obtainium" icon="download" href="/installation">
+    Get Obtainium from GitHub Releases, IzzyOnDroid, or F-Droid.
+  </Card>
+  <Card title="Quick start" icon="play" href="/quickstart">
+    Add your first app and configure background updates in minutes.
+  </Card>
+</CardGroup>

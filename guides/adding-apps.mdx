@@ -1,0 +1,80 @@
+---
+title: "Add apps to Obtainium from any source"
+description: "Add apps manually by pasting a source URL, searching supported repositories, using crowdsourced configs, or following deep links shared by other users."
+---
+
+Obtainium tracks apps by pointing to their source repositories rather than a central store. Once you have a URL for a GitHub release page, an F-Droid listing, or any other supported source, you can add the app in seconds. Obtainium detects the source automatically from the URL and exposes any source-specific options before you confirm.
+
+## Method 1: Paste a source URL
+
+The primary way to add an app is to paste its repository or release URL directly into the **Add app** screen.
+
+<Steps>
+  <Step title="Open Add app">
+    Tap the **+** button from the **Apps** screen to open the **Add app** page.
+  </Step>
+  <Step title="Paste the URL">
+    Paste the app's source URL into the **App source URL** field. For example:
+
+    ```
+    https://github.com/signalapp/Signal-Android
+    ```
+
+    Obtainium matches the hostname against its list of known sources and auto-detects the correct source.
+  </Step>
+  <Step title="Review source-specific options">
+    Once the URL is recognized, an **Additional options** section appears below the URL field. Options vary by source — for example, GitHub lets you include pre-releases or filter releases by a regular expression. Adjust these as needed.
+
+    You can also assign the app to one or more **categories** from this screen before adding it.
+  </Step>
+  <Step title="Add the app">
+    Tap **Add**. Obtainium fetches the latest release information and navigates to the app detail page.
+  </Step>
+</Steps>
+
+<Accordion title="What if my app URL isn't recognized?">
+If the URL does not match a known source, Obtainium shows an error. A few things to try:
+
+- Make sure you are linking to the repository or release page, not a landing page or documentation site.
+- Check the **Supported sources** link at the bottom of the **Add app** screen for the full list of recognized hostnames.
+- For self-hosted or custom instances of a supported source (such as a self-hosted GitLab), use the **Override source** dropdown that appears after URL entry to manually select the correct source type.
+</Accordion>
+
+## Method 2: Search
+
+Some sources support in-app search. When the URL field is empty and no source has been selected, a search bar appears below the URL field.
+
+<Note>
+Not all sources support search. The **Supported sources** list marks searchable sources with **(searchable)**. As of writing, GitHub and F-Droid are among the sources that support it.
+</Note>
+
+To search:
+
+1. Type a query in the **Search (some sources only)** field and tap **Search**.
+2. Select which sources to search from the list that appears.
+3. Pick the app from the results — the URL is filled in automatically and you can review options before adding.
+
+## Method 3: Crowdsourced app configurations
+
+The Obtainium community maintains a catalog of ready-made app configurations at [apps.obtainium.imranr.dev](https://apps.obtainium.imranr.dev). Each entry includes the source URL and pre-configured options for a specific app, so you do not need to figure out the right settings yourself.
+
+<Tip>
+Browse [apps.obtainium.imranr.dev](https://apps.obtainium.imranr.dev) to find configurations for popular open-source apps. Tapping an entry opens a deep link that launches Obtainium with the URL and settings pre-filled.
+</Tip>
+
+## Method 4: Deep links
+
+Other Obtainium users can share apps as `obtainium://` deep links or as HTML redirect links through `apps.obtainium.imranr.dev/redirect`. Opening one of these links on a device with Obtainium installed takes you directly to the **Add app** screen with all settings pre-populated, ready to confirm.
+
+## Track-only mode
+
+When you enable **Track-only** in the additional options before adding an app, Obtainium monitors the source for new releases and shows the latest version, but does not download or install anything. The install button is replaced with a **Mark updated** button, which lets you acknowledge a new version without installing it.
+
+Use track-only mode when:
+
+- The app requires a manual installation step that Obtainium cannot automate (for example, an app distributed only as a ZIP archive that must be sideloaded another way).
+- The source is marked as track-only by default — some sources enforce this because their releases cannot be directly installed as APKs.
+
+<Warning>
+Track-only apps will not receive automatic installs even if background updates are enabled. Obtainium can detect a new version and notify you, but you are responsible for installing it manually.
+</Warning>

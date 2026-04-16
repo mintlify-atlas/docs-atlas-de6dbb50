@@ -1,0 +1,114 @@
+---
+title: "Frequently asked questions about Obtainium"
+description: "Answers to common questions about Obtainium — how sources work, how to add apps, why updates may not appear, and how to verify APK authenticity."
+---
+
+This page answers the most common questions about Obtainium — how it works, how to add apps from various sources, what to do when updates don't appear, and what privacy and security guarantees you can expect.
+
+## About Obtainium
+
+<AccordionGroup>
+  <Accordion title="What is Obtainium and how is it different from an app store?">
+    Obtainium fetches APKs directly from source release pages — GitHub, GitLab, F-Droid, and many others — instead of routing downloads through a centralized app store. Updates are available the moment the developer publishes them, with no store review or processing delay.
+
+    You control exactly which source, which release, and even which APK variant gets installed.
+  </Accordion>
+
+  <Accordion title="Is Obtainium free and open source?">
+    Yes. Obtainium is licensed under the GPL-3.0 license and its source code is publicly available at [github.com/ImranR98/Obtainium](https://github.com/ImranR98/Obtainium).
+  </Accordion>
+
+  <Accordion title="Does Obtainium require an account or collect data?">
+    No account is needed. Obtainium does not collect any telemetry or user data. The only network requests it makes are directly to app source pages to check for updates and download APKs.
+  </Accordion>
+
+  <Accordion title="What Android version does Obtainium require?">
+    Obtainium supports modern Android versions. Shizuku integration for silent background installs requires Android 11 or later.
+  </Accordion>
+</AccordionGroup>
+
+## Adding apps
+
+<AccordionGroup>
+  <Accordion title="How does Obtainium know which source to use for a URL?">
+    Obtainium matches the URL's hostname against its list of known sources. For example, any `github.com` URL automatically uses the GitHub source, and any `gitlab.com` URL uses the GitLab source. If no hostname match is found, Obtainium falls back to the HTML source, which scrapes APK links from the page.
+
+    You can also use the **Override source** option to force any URL to use a specific source regardless of hostname.
+  </Accordion>
+
+  <Accordion title="Can I add apps that aren't on GitHub or F-Droid?">
+    Yes. Obtainium supports 25+ sources, including APKPure, Aptoide, Uptodown, Huawei AppGallery, RuStore, Jenkins, and more. For any page not covered by a named source, the HTML fallback source can find and download APK links from arbitrary web pages.
+
+    See the [sources overview](/sources/overview) for the full list.
+  </Accordion>
+
+  <Accordion title="Where can I find pre-made app configurations?">
+    Community-contributed app configurations are available at [apps.obtainium.imranr.dev](https://apps.obtainium.imranr.dev). If the app you want isn't listed, you can [request a configuration](https://github.com/ImranR98/apps.obtainium.imranr.dev/discussions/new?category=app-requests) on the discussions page.
+  </Accordion>
+
+  <Accordion title="What is track-only mode?">
+    Track-only mode tells Obtainium to monitor a source for new releases without downloading or installing them. This is useful for sources like APKMirror, where Obtainium can detect when a new version is available but cannot automate the download.
+
+    You'll still receive update notifications; you just follow the link manually to download and install.
+  </Accordion>
+</AccordionGroup>
+
+## Updates and version detection
+
+<AccordionGroup>
+  <Accordion title="Why does Obtainium show a version that's different from what's installed?">
+    This can happen when an app uses a non-standard version format, when the installed version was modified externally, or when a previous update attempt failed partway through. Try using **Reset install status** on the app to clear the cached state. If the mismatch persists, configure `versionExtractionRegEx` in the app's additional settings to tell Obtainium exactly how to extract the version string.
+  </Accordion>
+
+  <Accordion title="Why aren't background updates running?">
+    Android's battery optimization can kill Obtainium's background process. To fix this, exclude Obtainium from battery optimization in your Android settings. Also confirm that the background update interval in Obtainium's Settings is not set to **Never**.
+
+    For more reliable background checking, enable the foreground service option in Settings.
+
+    See [background updates](/guides/background-updates) for a full walkthrough.
+  </Accordion>
+
+  <Accordion title="Can Obtainium auto-install updates without user interaction?">
+    Yes, when Shizuku (or Dhizuku/Sui) is enabled. Shizuku grants Obtainium the elevated permissions needed to install APKs silently in the background.
+
+    Without Shizuku, Android requires user confirmation for every install. See [Shizuku setup](/advanced/shizuku) for instructions.
+  </Accordion>
+</AccordionGroup>
+
+## Sources and compatibility
+
+<AccordionGroup>
+  <Accordion title="Why did a source suddenly stop working?">
+    Sources that rely on web scraping — such as APKPure, Uptodown, and similar sites — can break when those websites change their page layout. Update Obtainium to the latest version; fixes for broken sources are usually included in new releases.
+
+    If a source is still broken after updating, check the [GitHub issues](https://github.com/ImranR98/Obtainium/issues) to see if it's already reported.
+  </Accordion>
+
+  <Accordion title="Can I use a self-hosted GitLab or Forgejo instance?">
+    Yes. Use the **Override source** option when adding or editing an app to force Obtainium to treat the URL as a specific source type (for example, GitLab or Forgejo) even if the hostname doesn't match the default.
+
+    <Tip>
+      The self-hosted note in the app's additional settings explains which dropdown to use for custom instances.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Does Obtainium support split APKs or XAPK files?">
+    Yes. Obtainium supports XAPK files and ZIP archives that contain APKs. You can enable ZIP support per-app and configure a regex filter for APKs inside the ZIP via the **Filter APKs inside ZIP** option.
+  </Accordion>
+</AccordionGroup>
+
+## Privacy and security
+
+<AccordionGroup>
+  <Accordion title="How do I verify an APK downloaded by Obtainium?">
+    Obtainium displays the APK's signing certificate hash on the app detail page after the first install. Compare this hash against the one published by the app's developer to confirm the APK hasn't been tampered with.
+
+    [AppVerifier](https://github.com/soupslurpr/AppVerifier) integrates directly with Obtainium and automates this certificate verification step.
+  </Accordion>
+
+  <Accordion title="Is it safe to install apps from GitHub releases?">
+    The safety of any release depends on whether the developer properly signs their APK with a consistent key. Obtainium records and displays the signing certificate hash after the first install, so any future change in the signing key will be visible.
+
+    Always verify the certificate hash against the developer's published verification information, especially for security-sensitive apps.
+  </Accordion>
+</AccordionGroup>

@@ -1,0 +1,88 @@
+---
+title: "Supported app sources in Obtainium"
+description: "Browse all 25+ app sources Obtainium supports, from GitHub and F-Droid to APKPure, direct APK links, and an HTML fallback for any site."
+---
+
+Obtainium supports more than 25 app sources spanning open-source forges, F-Droid-compatible repositories, regional app stores, and a generic HTML fallback. When you paste a URL into **Add app**, Obtainium matches the hostname against its list of known sources and selects the right one automatically.
+
+## How source detection works
+
+Obtainium checks the hostname of the URL you enter against each registered source in order. The first source whose hostname matches is used. If no known hostname matches, Obtainium falls back to the **HTML** source, which attempts to find APK links on the page directly.
+
+You can override automatic detection using the **Override source** dropdown on the add-app screen. This is useful for self-hosted instances — for example, pointing a self-hosted GitLab URL at the GitLab source.
+
+<Tip>
+  Use **Override source** when you have a self-hosted GitLab or Forgejo instance. Select the matching source from the dropdown and Obtainium will treat your custom domain the same as the public instance.
+</Tip>
+
+## Track-only sources
+
+Some sources, such as APKMirror, only provide release metadata and cannot serve APK downloads. Apps added from these sources are automatically set to **track-only** mode: Obtainium monitors for new versions and notifies you, but you must download the APK manually from the source.
+
+## All supported sources
+
+### Open source — general
+
+| Source | URL | Notes |
+|---|---|---|
+| GitHub | `github.com` | Supports PAT for higher rate limits |
+| GitLab | `gitlab.com` | Supports PAT; self-hosted via Override source |
+| Forgejo / Codeberg | `codeberg.org` | Other Forgejo instances via Override source |
+| F-Droid | `f-droid.org` | Official F-Droid repository |
+| Third-party F-Droid repos | Any F-Droid-compatible repo URL | Paste the repo base URL |
+| IzzyOnDroid | `android.izzysoft.de` | Curated apps not always in official F-Droid |
+| SourceHut | `git.sr.ht` | Reads RSS feed of refs |
+
+### Other — general
+
+| Source | URL | Notes |
+|---|---|---|
+| APKPure | `apkpure.net` | |
+| Aptoide | `aptoide.com` | |
+| Uptodown | `uptodown.com` | |
+| Huawei AppGallery | `appgallery.huawei.com` | |
+| Tencent App Store | `sj.qq.com` | |
+| vivo App Store (CN) | `h5.appstore.vivo.com.cn` | |
+| RuStore | `rustore.ru` | |
+| Farsroid | `farsroid.com` | |
+| CoolApk | `coolapk.com` | |
+| RockMods | `rockmods.net` | |
+| LiteAPKs | `liteapks.com` | |
+| APK4Free | `apk4free.net` | |
+| Jenkins | Any Jenkins instance | For CI/CD artifact tracking |
+| APKMirror | `apkmirror.com` | Track-only |
+
+### App-specific
+
+| Source | URL | Notes |
+|---|---|---|
+| Telegram App | `telegram.org` | Dedicated source for the Telegram client |
+| Neutron Code | `neutroncode.com` | Dedicated source for Neutron Code |
+
+### Special
+
+| Source | Notes |
+|---|---|
+| Direct APK link | Paste a `.apk` URL directly; version detection uses a hash |
+| HTML (fallback) | Any HTML page with APK links; configure with regex filters |
+
+<Note>
+  The HTML source is always the last option tried. Obtainium only uses it when no other source matches the URL. It is the most flexible source but requires manual configuration of link filters and version extraction patterns.
+</Note>
+
+## Explore sources in detail
+
+<CardGroup cols={2}>
+  <Card title="GitHub, GitLab, and Forgejo" icon="code-branch" href="/sources/github-gitlab">
+    Configure PATs, sort methods, prerelease inclusion, and self-hosted instances
+  </Card>
+  <Card title="F-Droid and IzzyOnDroid" icon="box-open" href="/sources/fdroid">
+    Add apps from the official F-Droid repo, third-party repos, and IzzyOnDroid
+  </Card>
+  <Card title="Alternative and specialty sources" icon="globe" href="/sources/other-sources">
+    Direct APK links, HTML fallback, APKPure, APKMirror, regional stores, and more
+  </Card>
+  <Card title="Adding apps" icon="plus" href="/guides/adding-apps">
+    Step-by-step guide to adding your first app from any source
+  </Card>
+</CardGroup>

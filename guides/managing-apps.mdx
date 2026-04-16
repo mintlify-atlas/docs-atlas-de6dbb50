@@ -1,0 +1,109 @@
+---
+title: "Manage and organize your tracked apps"
+description: "View update status, install updates one at a time or in bulk, organize apps with categories and pinning, sort the list, and remove apps you no longer need."
+---
+
+The **Apps** screen is the main view in Obtainium. It lists every app you are tracking, shows the installed and latest versions side by side, and surfaces an update button whenever a newer release is available. From here you can update individual apps, run a bulk update pass, organize apps into categories, and remove apps you no longer want to track.
+
+## The Apps screen
+
+Each row in the list shows:
+
+- The app icon and name
+- The author
+- The installed version (or **Not installed** if the app has never been installed through Obtainium)
+- The release date or a **Changes** link when a changelog is available
+- An update button when the installed version differs from the latest known version
+
+Tapping a row opens the app detail page. Long-pressing a row enters multi-select mode so you can act on several apps at once.
+
+## Checking for updates manually
+
+Pull down on the **Apps** list to trigger a manual update check. Obtainium contacts each source and updates the latest version shown for every tracked app. A progress bar appears at the top of the list while the check is running.
+
+You can also enable **Check for updates on startup** in **Settings** so that Obtainium runs a check automatically each time you open the app.
+
+<Tip>
+Enable **Check for updates on opening an app detail page** in **Settings** to refresh a single app's version whenever you navigate to its detail page — useful when you want to confirm a specific app is up to date without checking everything.
+</Tip>
+
+## Installing updates
+
+**Single app:** Tap the download/install icon on the right side of a row to update that app immediately.
+
+**Bulk update:**
+
+<Steps>
+  <Step title="Open the install dialog">
+    Tap the download icon in the bottom toolbar. If you have apps selected, only those apps are included; otherwise the action applies to all apps visible in the current list.
+  </Step>
+  <Step title="Choose what to update">
+    A confirmation dialog appears with toggles for:
+    - **Update apps** — apps that are installed but have a newer version available
+    - **Install apps** — apps tracked by Obtainium but not yet installed on the device
+    - **Mark track-only apps as updated** — track-only apps with a newer version
+    Enable the categories you want and tap **Continue**.
+  </Step>
+  <Step title="Wait for downloads and installs">
+    Obtainium downloads and installs each app in sequence. A progress percentage is shown on each row while its download is running.
+  </Step>
+</Steps>
+
+## Marking apps as updated
+
+For track-only apps — or apps where version detection is disabled — the update button shows a checkmark icon instead of a download icon. Tapping it marks the app's installed version as equal to the latest version without triggering a download.
+
+To bulk-mark apps as updated, select them, tap the **More** button in the toolbar, then tap **Mark selected apps as updated**.
+
+<Accordion title="How do I fix an incorrect version shown?">
+If Obtainium is showing the wrong installed version for an app, the most reliable fix is to reset the install status:
+
+1. Select the app by long-pressing its row.
+2. Tap the **More** button in the toolbar.
+3. Tap **Reset install status**.
+
+This clears the stored installed version so Obtainium re-evaluates it on the next update check. This is useful after a failed update or when the version string format changed between releases.
+
+If version detection is fundamentally unreliable for a particular app, you can disable it entirely in the app's detail page under **Additional options → Disable version detection**.
+</Accordion>
+
+## Categories
+
+Categories let you group apps and filter the list. Each category is assigned a color that appears as a thin stripe on the left edge of the app row.
+
+**Creating categories:** Go to **Settings → Categories** and add a new category with a name and color.
+
+**Assigning apps to categories:** Select one or more apps by long-pressing, then tap the category icon in the bottom toolbar. Pick the categories you want and tap **Continue**.
+
+**Filtering by category:** Tap the search/filter icon in the bottom toolbar and select one or more categories. Only apps that belong to at least one selected category are shown.
+
+**Grouping by category:** Enable **Group by category** in **Settings** to collapse the list into expandable sections, one per category.
+
+## Pinning apps to the top
+
+Pinning keeps important apps at the top of the list regardless of sort order. Pinned apps appear in bold and have a subtle highlight.
+
+To pin or unpin apps, select them, tap **More**, then tap **Pin to top** or **Unpin from top**.
+
+## Sorting
+
+Open **Settings** to change how the list is ordered:
+
+| Setting | Description |
+|---|---|
+| **Author/name** | Alphabetical by author, then name |
+| **Name/author** | Alphabetical by name, then author |
+| **As added** | In the order apps were added to Obtainium |
+| **Release date** | By the date of the latest release; apps with no known date appear at the end |
+
+Combine any sort column with **Ascending** or **Descending** order.
+
+## Removing apps
+
+Select one or more apps, then tap the delete icon in the toolbar. A dialog confirms whether to remove the app from Obtainium only (leaving it installed on the device) or uninstall it from the device as well.
+
+Removing an app from Obtainium stops all update tracking but does not affect any data stored by the app itself.
+
+<Tip>
+Enable **Move non-installed apps to bottom** in **Settings** to push apps that have never been installed (or whose install status was reset) to the end of the list, keeping the active apps grouped at the top.
+</Tip>

@@ -1,0 +1,74 @@
+---
+title: "Silent installs with Shizuku integration"
+description: "Use Shizuku, Dhizuku, or Sui to enable silent background APK installs in Obtainium — no Android install prompt required for each update."
+---
+
+Obtainium can install and update apps in the background without showing the standard Android installer prompt. This is made possible by integrating with [Shizuku](https://shizuku.rikka.app/), a privileged API service that grants apps elevated system permissions at runtime. When Shizuku is active and Obtainium has been granted permission to use it, updates detected during background checks are downloaded and installed automatically — no interaction required.
+
+## What is Shizuku?
+
+Shizuku is an open-source Android app that runs a local privileged service using ADB (Android Debug Bridge) or root access. Other apps can request permission to call Android system APIs through that service, gaining capabilities that are otherwise restricted — such as installing packages silently.
+
+Obtainium also supports two Shizuku alternatives:
+
+- **Dhizuku** — a root-based variant that uses device owner privileges instead of ADB.
+- **Sui** — a Magisk module that provides the same Shizuku API for rooted devices.
+
+The Obtainium setting is labelled **Use Dhizuku, Shizuku or Sui to install** and works with all three.
+
+## What Shizuku enables in Obtainium
+
+Without Shizuku, Obtainium must show the Android system install prompt for every APK. With Shizuku running and permission granted:
+
+- **Silent background installs** — APKs are installed without any prompt or user interaction.
+- **Automatic updates on background check** — when Obtainium detects an update during a scheduled background run, it downloads and installs the APK immediately, in the background.
+
+## Requirements
+
+- Android 11 or later (for ADB-based Shizuku; Dhizuku and Sui work on earlier versions with root).
+- Shizuku, Dhizuku, or Sui installed and its service running before Obtainium attempts an install.
+
+## Setup
+
+<Steps>
+  <Step title="Install Shizuku">
+    Install Shizuku from the [Play Store](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api), [F-Droid](https://f-droid.org/packages/moe.shizuku.privileged.api/), or [GitHub](https://github.com/RikkaApps/Shizuku/releases).
+
+    Alternatively, install **Dhizuku** or **Sui** if you prefer a root-based approach.
+  </Step>
+
+  <Step title="Start the Shizuku service">
+    Open the Shizuku app and follow its instructions to start the privileged service.
+
+    <Warning>
+      Starting the Shizuku service requires either a connected ADB session (via USB or wireless debugging) or root access. On non-rooted devices, you must authorize Shizuku each time the device reboots. Wireless debugging (available in Android 11+) can be used to start Shizuku without a computer after the initial setup.
+    </Warning>
+
+    For wireless debugging:
+    1. Enable **Developer options** on your device.
+    2. Enable **Wireless debugging** in Developer options.
+    3. In the Shizuku app, choose **Start via wireless debugging** and follow the pairing flow.
+  </Step>
+
+  <Step title="Enable Shizuku in Obtainium settings">
+    In Obtainium, open **Settings** and enable **Use Dhizuku, Shizuku or Sui to install**.
+  </Step>
+
+  <Step title="Grant permission when prompted">
+    The next time Obtainium attempts an install, Shizuku will show a permission dialog. Tap **Allow** to grant Obtainium access to the Shizuku service.
+
+    Once granted, permission persists until you revoke it from the Shizuku app or reinstall Obtainium.
+  </Step>
+</Steps>
+
+## Per-app: pretend to be Google Play
+
+Some apps verify that they were installed by Google Play and alter their behavior (or refuse to run) when a different installer identity is reported. Obtainium exposes a per-app option — **Set Google Play as the installation source (if Shizuku is used)** — that causes Obtainium to report `com.android.vending` as the installer package name when installing that specific app through Shizuku.
+
+<Note>
+  Only enable this option for apps that specifically check their installer identity. Enabling it universally is unnecessary and may cause confusion when auditing installed apps. You can also set a global default for this behavior in **Settings** if you need it for most of your tracked apps.
+</Note>
+
+<Tip>
+  Full setup guides and source code for Shizuku are available at [shizuku.rikka.app](https://shizuku.rikka.app/) and on [GitHub](https://github.com/RikkaApps/Shizuku).
+</Tip>

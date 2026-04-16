@@ -1,0 +1,126 @@
+---
+title: "Import and export your app list"
+description: "Back up your tracked apps to a JSON file, restore them on a new device, import from a plain URL list or a file like OPML, and share individual app configs."
+---
+
+Obtainium's **Import/export** screen lets you save your entire tracked app list to a file and restore it later, migrate to a new device, or bulk-add apps from other sources. You can also share individual app configurations as links that other Obtainium users can open directly.
+
+## Exporting your app list
+
+Export saves all your tracked apps — including their source URLs and any source-specific settings — to a JSON file in Obtainium's own format.
+
+<Steps>
+  <Step title="Open Import/export">
+    Tap **Import/export** from the bottom navigation bar.
+  </Step>
+  <Step title="Pick an export directory">
+    Tap **Pick export directory** to choose where the file will be saved. Once a directory is set, it is remembered for future exports.
+  </Step>
+  <Step title="Run the export">
+    Tap **Obtainium export**. The file is written to your chosen directory. A message confirms the path where the file was saved.
+
+    You can also enable **Automatically export on changes** so that a new export file is written every time you add, remove, or modify an app.
+  </Step>
+</Steps>
+
+The export file is named with a timestamp and the number of apps included, for example `obtainium-export-2026-04-16T12-00-00-count-42.json`.
+
+## Importing your app list
+
+<Tabs>
+  <Tab title="From Obtainium export">
+    Use this method to restore a backup or migrate from another device.
+
+    <Steps>
+      <Step title="Open Import/export">
+        Tap **Import/export** from the bottom navigation bar.
+      </Step>
+      <Step title="Select the file">
+        Tap **Obtainium import** and pick the `.json` export file using the file picker.
+      </Step>
+      <Step title="Confirm the import">
+        Obtainium reads the file and adds all apps from it. A message confirms how many apps were imported, and whether settings were included in the file.
+      </Step>
+    </Steps>
+
+    <Warning>
+      Imported apps may incorrectly show as **Not installed** even if they are already on your device. To fix this, re-install the affected apps through Obtainium — this does not affect any app data. This issue only applies to URL-based and third-party import methods, not to Obtainium export files in most cases.
+    </Warning>
+  </Tab>
+
+  <Tab title="From a URL list">
+    Use this method to add multiple apps at once from a plain text file where each line is one app source URL.
+
+    <Steps>
+      <Step title="Open Import/export">
+        Tap **Import/export** from the bottom navigation bar.
+      </Step>
+      <Step title="Choose import method">
+        Tap **Import from URL list**. A text area appears where you can paste URLs directly, one per line. Alternatively, tap **Import from URLs in file (like OPML)** to have Obtainium extract all recognized app URLs from any file you pick — useful for OPML subscription lists or any file that contains embedded URLs.
+      </Step>
+      <Step title="Confirm">
+        Review the list of URLs and tap **Continue**. Obtainium adds each recognized URL as a tracked app. If any URLs fail, an error dialog lists which ones could not be imported.
+      </Step>
+    </Steps>
+
+    <Note>
+      Obtainium validates each URL against its list of known sources. Lines that do not match any supported source are flagged as errors and skipped.
+    </Note>
+  </Tab>
+
+  <Tab title="From GitHub starred repos">
+    Use this method to bulk-import apps from a GitHub user's starred repository list.
+
+    <Steps>
+      <Step title="Open Import/export">
+        Tap **Import/export** from the bottom navigation bar.
+      </Step>
+      <Step title="Tap Import GitHub starred repositories">
+        Scroll down and tap **Import GitHub starred repositories**.
+      </Step>
+      <Step title="Enter a GitHub username">
+        Type the GitHub username whose starred repos you want to import and tap **Continue**.
+      </Step>
+      <Step title="Select repos to add">
+        A selection list appears with all starred repositories. Choose the ones you want to track and tap **Select**.
+      </Step>
+    </Steps>
+
+    <Note>
+      Not every starred repository distributes Android APKs. Repos that do not contain a recognized release format will fail during import and appear in the error dialog.
+    </Note>
+  </Tab>
+
+  <Tab title="By searching a source">
+    You can search a specific source directly from the **Import/export** screen to add multiple results at once.
+
+    <Steps>
+      <Step title="Open Import/export">
+        Tap **Import/export** from the bottom navigation bar.
+      </Step>
+      <Step title="Tap Search source">
+        Tap **Search source** and pick the source you want to search from the list.
+      </Step>
+      <Step title="Enter your query">
+        Type a search query and, if prompted, enter a source URL. Tap **Continue**.
+      </Step>
+      <Step title="Select results">
+        A list of matching apps appears. Select the ones you want to add and tap **Select**.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Sharing app configurations
+
+You can share a specific app's configuration as a link that any Obtainium user can open to add the app with the same settings.
+
+To share a configuration link:
+
+1. Select one or more apps from the **Apps** screen by long-pressing.
+2. Tap **More** in the bottom toolbar.
+3. Tap **Share app configuration as HTML link**.
+
+This generates a link in the format `https://apps.obtainium.imranr.dev/redirect?r=obtainium://app/...`. Opening the link on a device with Obtainium installed launches the **Add app** screen with all settings pre-populated.
+
+You can also share plain source URLs (without extra settings) by tapping **Share selected app URLs** in the same menu.

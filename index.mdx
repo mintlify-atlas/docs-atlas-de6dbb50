@@ -1,97 +1,74 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "Obtainium: get Android app updates straight from the source"
+description: "Obtainium lets you install and update Android apps directly from GitHub, GitLab, F-Droid, and 20+ other sources — no app store required."
 ---
 
-## Setting up
+Obtainium is a free, open-source Android app manager that bypasses app stores entirely. Instead of waiting for store updates, Obtainium fetches APKs directly from each app's official release page — GitHub releases, GitLab tags, F-Droid repos, and many more — and notifies you the moment a new version drops.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="mobile" href="/installation">
+    Download Obtainium from GitHub Releases, IzzyOnDroid, or F-Droid
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Add your first app and check for updates in under two minutes
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Supported sources" icon="globe" href="/sources/overview">
+    Browse all 25+ supported app sources including GitHub, GitLab, and F-Droid
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Background updates" icon="bell" href="/guides/background-updates">
+    Configure automatic update checks and push notifications
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## Why Obtainium?
 
-Everything you need to create world-class documentation.
+Most app stores introduce delays between a developer publishing a release and users receiving it. Obtainium eliminates that gap by going directly to the source.
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
+<CardGroup cols={2}>
+  <Card title="Always up to date" icon="arrow-rotate-right">
+    Get updates the moment they are published — no store processing delay
   </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
+  <Card title="Privacy first" icon="shield-halved">
+    No account required. No telemetry. Open source under GPL-3.0
   </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
+  <Card title="Flexible sources" icon="layer-group">
+    Track apps from GitHub, GitLab, F-Droid, APKPure, direct links, and more
   </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
+  <Card title="Full control" icon="sliders">
+    Filter APKs by architecture, pin versions, categorize apps, and more
   </Card>
-</Columns>
+</CardGroup>
 
-## Need inspiration?
+## Get started
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Steps>
+  <Step title="Install Obtainium">
+    Download the latest APK from [GitHub Releases](https://github.com/ImranR98/Obtainium/releases), IzzyOnDroid, or F-Droid. See the [installation guide](/installation) for verification steps.
+  </Step>
+  <Step title="Add your first app">
+    Tap the **Add app** button and paste a source URL — for example, a GitHub repository URL. Obtainium auto-detects the source and fetches the latest release.
+  </Step>
+  <Step title="Install and track">
+    Tap **Install** to download and install the APK. Obtainium now tracks that app and will notify you when a new version is available.
+  </Step>
+  <Step title="Enable background updates">
+    Go to **Settings** and configure the background update checking interval so Obtainium checks automatically — even when the app is closed.
+  </Step>
+</Steps>
+
+## Explore the docs
+
+<CardGroup cols={2}>
+  <Card title="Managing apps" icon="list-check" href="/guides/managing-apps">
+    Organize, categorize, pin, and bulk-update your tracked apps
+  </Card>
+  <Card title="Import & export" icon="file-export" href="/guides/import-export">
+    Back up your app list or migrate from another device
+  </Card>
+  <Card title="App settings" icon="gear" href="/advanced/app-settings">
+    Per-app options including version detection, APK filters, and more
+  </Card>
+  <Card title="FAQ" icon="circle-question" href="/reference/faq">
+    Answers to the most common questions about using Obtainium
+  </Card>
+</CardGroup>

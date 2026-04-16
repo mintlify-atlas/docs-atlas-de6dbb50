@@ -1,0 +1,75 @@
+---
+title: "Obtainium release notes and version history"
+description: "Find the full Obtainium changelog on GitHub Releases, and review the major feature areas and migration notes for each version series."
+---
+
+The complete release history — including full changelogs for every version — is maintained on GitHub Releases. The current stable version is **1.4.2** (build 2334).
+
+<Note>
+  For the full changelog with per-release notes, visit the [GitHub Releases page](https://github.com/ImranR98/Obtainium/releases).
+</Note>
+
+<Card
+  title="Obtainium releases on GitHub"
+  icon="github"
+  href="https://github.com/ImranR98/Obtainium/releases"
+>
+  Browse every release with full changelogs, APK downloads, and signing verification information.
+</Card>
+
+## Major feature areas
+
+The following areas have seen significant development across Obtainium's version history. Use these as a reference for what Obtainium can do and when capabilities were introduced.
+
+**Source ecosystem**
+
+Obtainium supports 25+ app sources across open-source forges, third-party app stores, and direct APK links. Supported sources include GitHub, GitLab, Forgejo/Codeberg, F-Droid, third-party F-Droid repos, IzzyOnDroid, SourceHut, APKPure, Aptoide, Uptodown, Huawei AppGallery, Tencent App Store, vivo App Store, RuStore, Farsroid, CoolApk, RockMods, LiteAPKs, APK4Free, Jenkins, APKMirror (track-only), Telegram App, Neutron Code, Direct APK Link, and the HTML fallback for any other page.
+
+**Advanced version detection**
+
+Obtainium offers multiple strategies for determining which version is installed and available: standard version string comparison, regex-based extraction (`versionExtractionRegEx`), using the release date as the version string, and using the app's version code. A pseudo-versioning mode (partial APK hash or APK link hash) covers apps that don't publish a conventional version.
+
+**APK filtering**
+
+When a release contains multiple APK variants, Obtainium can automatically select the right one for your device's CPU architecture. Additional filtering options include a custom APK link regex, architecture-based auto-filter, highest version code selection, ZIP/XAPK support with an inner-APK filter regex, and an option to pick the first of multiple matching APKs.
+
+**Shizuku silent installs**
+
+With Shizuku, Dhizuku, or Sui running on Android 11+, Obtainium can install and update apps silently in the background without requiring any user interaction at install time. A Google Play installation source can optionally be reported to apps that check for the installer identity.
+
+**Import and export**
+
+App configurations can be exported and imported as Obtainium JSON (with optional settings), a plain URL list, or OPML-style files. GitHub starred repositories can be imported in bulk as a starting point for your app list. Automatic export on changes keeps a backup current.
+
+**Organization**
+
+Apps can be grouped into categories, sorted by author/name or addition date in ascending or descending order, and pinned to the top of the list. Non-installed apps can be moved to the bottom of the view.
+
+**Localization**
+
+Obtainium ships with translations for 30+ languages via the `easy_localization` package. The language can be changed in Settings.
+
+**Theming**
+
+Material You dynamic color theming is supported on Android 12+, along with a custom theme color picker, a pure black dark mode, and an option to use the system font.
+
+## Migration notes
+
+<AccordionGroup>
+  <Accordion title="App JSON schema changes">
+    The internal JSON schema used to store app configurations has changed multiple times across Obtainium versions. Obtainium automatically applies compatibility migrations (`appJSONCompatibilityModifiers`) when it loads app data saved by an older version. No manual action is required when upgrading — your apps, settings, and additional options are migrated transparently.
+
+    If you share or import an app JSON file from a much older version of Obtainium, the same migration logic runs at import time.
+  </Accordion>
+
+  <Accordion title="Source migrations">
+    Several app-specific sources have been removed over time and automatically converted to use the HTML fallback source with equivalent settings:
+
+    - **Steam** — converted to the HTML source pointing to the Steam mobile download page, with a version extraction regex.
+    - **Signal** — converted to the HTML source pointing to `updates.signal.org/android/latest.json`.
+    - **WhatsApp** — converted to the HTML source pointing to `whatsapp.com/android`.
+    - **VLC** — converted to the HTML source pointing to the VideoLAN Android download page with intermediate link filters.
+
+    If you had any of these apps tracked before the respective source was removed, Obtainium migrated them automatically. No action is needed.
+  </Accordion>
+</AccordionGroup>

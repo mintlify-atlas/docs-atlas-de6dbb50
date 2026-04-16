@@ -1,0 +1,142 @@
+---
+title: "Troubleshoot common Obtainium issues"
+description: "Diagnose and fix installation failures, incorrect version detection, source fetch errors, and background update problems in Obtainium."
+---
+
+Most issues in Obtainium fall into one of four areas: installation failures, incorrect version detection, source or network errors, and background update problems. The sections below describe the most common symptoms and how to resolve them. For anything not covered here, check the in-app logs for error details.
+
+<Tip>
+  Obtainium records detailed error information in **Settings → App logs**. When a background check or install fails silently, the logs are often the fastest way to identify the cause. Share the relevant log entry when reporting an issue.
+</Tip>
+
+## Installation issues
+
+<AccordionGroup>
+  <Accordion title="Cannot install an older version of an app">
+    Android prevents installing an APK with a lower version code than the version currently installed. This is a platform-level restriction that Obtainium cannot override.
+
+    If you need to downgrade, you must first uninstall the current version of the app from your device, then install the older APK through Obtainium. Note that uninstalling will remove app data unless you have a backup.
+
+    If the issue is that Obtainium is showing the wrong installed version, use **Reset install status** from the app detail page or the multi-select menu to clear the cached version information and re-detect the installed state.
+  </Accordion>
+
+  <Accordion title='"App already added" error'>
+    This error appears when you try to add an app using a URL that Obtainium already has in its list. The app is already being tracked; find it by scrolling the **Apps** screen or using the search function.
+
+    If you added the app with a different URL variant (for example, with or without `www.`, or using a redirect URL), Obtainium treats them as distinct entries. Remove the old entry if it is no longer needed and re-add with the correct URL.
+  </Accordion>
+
+  <Accordion title='"Downloaded package ID does not match existing app ID"'>
+    This error means the APK you downloaded has a different Android package name than the app Obtainium was tracking. Common causes:
+
+    - The wrong APK was selected — for example, a different variant or a bundled tool rather than the main app.
+    - The app developer changed the package name in a new release.
+    - An APK filter regex is matching an unintended file.
+
+    Check the APK filename on the release page and compare it to what Obtainium selected. Adjust your APK filter regex or manually select the correct APK from the picker.
+  </Accordion>
+
+  <Accordion title="APK installation fails with no clear error">
+    If an APK download completes but installation fails:
+
+    1. Confirm that you have granted Obtainium permission to install from unknown sources. Go to **Android Settings → Apps → Special app access → Install unknown apps** and ensure Obtainium is allowed.
+    2. Check that your device has enough free storage. APK files are downloaded to internal storage before installation.
+    3. Try installing manually by tapping the downloaded APK file from the Obtainium app detail page.
+    4. Check the app logs (**Settings → App logs**) for the specific error code returned by Android.
+  </Accordion>
+</AccordionGroup>
+
+## Update detection issues
+
+<AccordionGroup>
+  <Accordion title="Version shows incorrectly or Obtainium always reports an update">
+    If Obtainium continuously reports that an update is available for an app that is already up to date, the version string from the source and the version reported by Android are not matching.
+
+    Steps to resolve:
+    1. Open the app detail page and tap **Reset install status**. This clears the cached installed version and re-reads it from Android.
+    2. If the mismatch persists, the source version tag likely includes extra characters (prefixes, suffixes, or pre-release labels). Add a **Version string extraction regex** in the app settings to extract just the numeric portion.
+    3. If the source and Android version formats are fundamentally incompatible, disable **Reconcile version string with version detected from OS** for that app.
+  </Accordion>
+
+  <Accordion title='"Could not determine release version" error'>
+    This error means Obtainium fetched the release page but could not identify a version string from it.
+
+    - If the source uses non-standard release naming, try enabling **Use release date as version string** to use the release timestamp as a pseudo-version instead.
+    - If no version or date is available, enable **Track-only** mode. Obtainium will still monitor the source and show when new releases appear, but will not attempt version comparison.
+  </Accordion>
+
+  <Accordion title="App shows an available update that is already installed">
+    If Obtainium thinks there is a pending update that you have already installed through another method:
+
+    1. Open the app detail page and tap **Mark updated** (or use the multi-select **Mark selected apps as updated** action). This records the current source version as the installed version without downloading anything.
+    2. If the problem recurs, investigate whether the version strings from the source match what Android reports for the app. Adjust the **Version string extraction regex** as needed.
+  </Accordion>
+</AccordionGroup>
+
+## Source and network issues
+
+<AccordionGroup>
+  <Accordion title='"URL does not match a known source" error'>
+    Obtainium could not identify the source type from the URL you provided. Check the following:
+
+    - Make sure the URL points to the repository or release page, not a documentation or marketing site.
+    - For GitHub, the URL should be in the form `https://github.com/owner/repo`, not a specific file or wiki page.
+    - If you are using a self-hosted instance of a supported source (such as a private GitLab server), use the **Override source** option after URL entry to manually assign the correct source type.
+    - As a last resort, some sources support an HTML fallback mode that can scrape a release page directly; check **Sources → Other sources** for details.
+  </Accordion>
+
+  <Accordion title='"No APK found" error'>
+    Obtainium found the release but the release has no APK assets attached.
+
+    - Visit the release page in a browser and confirm that APK files are actually published.
+    - If the release uses a non-standard asset type (ZIP, XAPK, or a direct download link), check whether the relevant options — **Include ZIP files** or **Use web scraping** — apply to that source.
+    - If an APK filter regex is set, it may be excluding all available files. Try clearing the regex temporarily.
+  </Accordion>
+
+  <Accordion title="GitHub rate limit error (HTTP 403)">
+    GitHub's unauthenticated API allows approximately 60 requests per hour. If you track many GitHub-hosted apps and run frequent background checks, you will hit this limit.
+
+    Add a GitHub personal access token in **Settings → Source-specific → GitHub**. A token with no additional scopes (read-only public access) is sufficient and raises the limit to 5,000 requests per hour. Generate one at **GitHub → Settings → Developer settings → Personal access tokens**.
+  </Accordion>
+
+  <Accordion title="Web scraping source fails (APKPure, Uptodown, and similar)">
+    <Warning>
+      Sources that rely on web scraping (parsing the HTML of a website rather than using a formal API) are inherently fragile. When the website updates its layout or structure, the scraper breaks until Obtainium is updated to match. This is expected and not a configuration error.
+    </Warning>
+
+    If a scraping-based source stops working:
+    1. Check whether an Obtainium update is available — fixes for changed site layouts are usually released quickly.
+    2. Check the Obtainium GitHub issues page to see if the breakage is already reported.
+    3. As a temporary workaround, switch the app to **Track-only** mode so Obtainium stops attempting to fetch version data.
+  </Accordion>
+
+  <Accordion title='"Too many redirects" or network errors'>
+    This typically indicates a network-level problem rather than a configuration issue:
+
+    - The source server may be temporarily down or behind a captive portal.
+    - A VPN or DNS configuration on your device may be interfering.
+    - If the source uses HTTP rather than HTTPS, try enabling **Allow insecure HTTP requests** for that app.
+    - Check the app logs for the full error message, which may identify whether the redirect loop originates from the source or from your network.
+  </Accordion>
+</AccordionGroup>
+
+## Background update issues
+
+<AccordionGroup>
+  <Accordion title="Updates are not checked automatically">
+    If background update checks are not running:
+
+    1. Verify that background updates are enabled in **Settings → Enable background updates** and that an update interval is configured.
+    2. Android's battery optimization may be killing Obtainium's background process. Go to **Android Settings → Apps → Obtainium → Battery** and set it to **Unrestricted**, or disable battery optimization for Obtainium.
+    3. Alternatively, switch Obtainium to use a **foreground service** for background updates in **Settings**. A persistent notification will appear, but the service is less likely to be terminated by the system.
+    4. Run a manual background check from **Settings → Run background update check now** to confirm the feature works when triggered directly.
+  </Accordion>
+
+  <Accordion title="Update notifications are not appearing">
+    If Obtainium detects updates but you are not receiving notifications:
+
+    1. Check that Obtainium has notification permission in **Android Settings → Apps → Obtainium → Notifications**.
+    2. Verify that the specific app has not been configured with **Skip update notifications** in its per-app settings.
+    3. Confirm the app is not marked as **Exempt from background updates**, which prevents it from being checked in background runs at all.
+  </Accordion>
+</AccordionGroup>

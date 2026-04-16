@@ -1,0 +1,87 @@
+---
+title: "APK filtering and architecture selection"
+description: "Filter APKs by CPU architecture, regex pattern, or preferred index to ensure Obtainium installs the correct variant for your device."
+---
+
+Many app releases publish multiple APK files in the same release — one for each CPU architecture, screen density, or feature variant. Without filtering, Obtainium would present all of them and ask you to choose. The filtering options described here let you narrow the list automatically so the right APK is selected without manual intervention.
+
+## Automatic architecture filtering
+
+The **Attempt to filter APKs by CPU architecture if possible** setting (`autoApkFilterByArch`) is enabled by default for all apps.
+
+When active, Obtainium reads the device's `supportedAbis` list from the Android device info API. Android returns a priority-ordered list such as:
+
+- `arm64-v8a`
+- `armeabi-v7a`
+- `x86_64`
+- `x86`
+
+Obtainium iterates through these ABIs in order and keeps only the APK files whose filename contains the first ABI that produces a non-empty, filtered subset. If no APK filename contains any recognized ABI string, the list is left unchanged.
+
+<Note>
+  Disable auto architecture filtering if:
+  - The app ships a single universal APK that does not include an architecture name in its filename, and the filter is incorrectly removing it.
+  - You intentionally want to install an APK built for a different architecture (for example, running an x86 APK on an arm64 device for compatibility).
+</Note>
+
+## Custom APK regex filter
+
+The **Filter APKs by regular expression** field (`apkFilterRegEx`) lets you specify a regex pattern that is matched against the filename of each APK asset in the release. Only APKs whose filename matches the pattern are kept.
+
+Common patterns:
+
+```text
+arm64-v8a     # keep only 64-bit ARM APKs
+armeabi-v7a   # keep only 32-bit ARM APKs
+-release      # keep only release-signed variants
+\.apk$        # exclude non-APK assets (e.g. .aab bundles)
+```
+
+The **Invert regex filter** option (`invertAPKFilter`) reverses the logic so that APKs matching the regex are excluded instead of included. For example, setting the regex to `debug` and inverting it removes all debug APKs from the list.
+
+<Tip>
+  Open the APK picker on any app's detail page to see the full list of filenames in the current release before writing a regex. The picker shows the architecture column when architecture information is available in the filename.
+</Tip>
+
+## How to configure APK filtering for a specific app
+
+<Steps>
+  <Step title="Open the app detail page">
+    Tap the app in your Obtainium list to open its detail view.
+  </Step>
+  <Step title="Tap the edit or settings icon">
+    Open the per-app settings from the edit icon in the top-right corner of the detail page.
+  </Step>
+  <Step title="Check the auto architecture filter first">
+    Scroll to the APK selection settings section. Verify whether **Attempt to filter APKs by CPU architecture if possible** is producing the correct result by triggering a manual update check and observing which APKs are presented.
+  </Step>
+  <Step title="Add a custom regex if needed">
+    If the auto filter is insufficient, enter a regex in **Filter APKs by regular expression**. Test with a simple pattern first (for example, `arm64`) before adding more complex expressions.
+  </Step>
+  <Step title="Save and verify">
+    Save the settings and trigger another check. Confirm that only the expected APK is shown.
+  </Step>
+</Steps>
+
+## Preferred APK index
+
+When more than one APK remains after all filtering, Obtainium defaults to selecting the last item in the sorted list. If you manually pick a different APK in the picker, Obtainium records that index as the **preferred APK index** (`preferredApkIndex`) and uses it automatically for future updates, so you do not have to re-select every time.
+
+<Accordion title="My app shows wrong architecture APKs — how do I fix this?">
+  If Obtainium is offering APKs for the wrong architecture, try the following:
+
+  1. **Disable auto architecture filtering** for the app and check what APKs are listed without any filtering. If the release uses non-standard ABI naming (for example, `aarch64` instead of `arm64-v8a`), auto-detection will not match it.
+  2. **Add a manual regex** using the actual substring present in the correct APK filename. For example, if the correct APK is named `app-aarch64.apk`, set the regex to `aarch64`.
+  3. **Use the APK picker** to manually select the correct APK at least once. Obtainium will remember your selection as the preferred APK index for subsequent updates.
+</Accordion>
+
+## ZIP inclusion
+
+Some sources publish APKs packaged inside a ZIP archive rather than as standalone APK files. Two settings control how Obtainium handles these:
+
+- **Include ZIP files** (`includeZips`) — adds `.zip` assets to the downloadable file list. Obtainium will download the ZIP and extract APKs from it.
+- **Filter APKs inside ZIP** (`zippedApkFilterRegEx`) — a regex matched against APK filenames found inside the extracted ZIP. Use this when a ZIP contains multiple APKs and you need to select a specific one.
+
+## XAPK and split APK support
+
+Obtainium supports the XAPK format (a ZIP containing multiple APKs and a manifest) used by some sources. When a downloaded file ends with `.xapk`, Obtainium treats it as a split APK package and uses the Android `PackageInstaller` session API to install all constituent APKs together. Shizuku is not required for XAPK installs, but silent installation of XAPKs does require Shizuku to be active.

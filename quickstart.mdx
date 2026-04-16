@@ -1,80 +1,69 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: "Get started with Obtainium"
+description: "Add your first app, install it from its source repository, and enable background update checking. No account or app store needed."
 ---
 
-## Get started in three steps
+Obtainium makes it simple to track and install Android apps straight from their release pages. This guide walks you through adding your first app and getting updates set up — from a fresh install to your first tracked application.
 
-Get your documentation site running locally and make your first customization.
+<Steps>
+  <Step title="Open Obtainium after installation">
+    Launch Obtainium on your Android device. The first time you open it, you'll land on the **Apps** screen, which starts empty. Obtainium will ask for notification permission — grant it so you receive update alerts.
+  </Step>
+  <Step title="Tap 'Add app'">
+    Tap the **Add app** button in the bottom navigation bar. This opens the Add App screen where you paste a source URL.
+  </Step>
+  <Step title="Paste a source URL">
+    Enter the URL of the app's release page. For example, to track Signal:
 
-### Step 1: Set up your local environment
+    ```
+    https://github.com/signalapp/Signal-Android
+    ```
 
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
+    Obtainium automatically detects the source from the URL's hostname. For `github.com` URLs it uses the GitHub source; for `gitlab.com` it uses GitLab, and so on. The source name appears below the URL field once detected.
 
-### Step 2: Deploy your changes
+    <Tip>
+      Not sure which URL to use? Browse community-contributed app configurations at [apps.obtainium.imranr.dev](https://apps.obtainium.imranr.dev) — you can import an app's settings directly from there.
+    </Tip>
+  </Step>
+  <Step title="Review additional options (optional)">
+    After entering a URL, source-specific and general options appear. Most users can skip these — the defaults work for the majority of apps. Common options you may want to review:
 
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
+    - **Track-only** — monitor for new releases without downloading or installing
+    - **Include prereleases** — for GitHub sources, include pre-release versions
+    - **Filter APKs by regex** — if the release has multiple APKs, filter by name pattern
 
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
+    <Note>
+      Some sources are automatically set to track-only because they don't allow direct APK downloads. APKMirror is an example — Obtainium can show you when a new version is available, but you'll need to download it manually.
+    </Note>
+  </Step>
+  <Step title="Tap 'Add'">
+    Tap **Add** to fetch the latest release info. Obtainium contacts the source, retrieves the latest version, and adds the app to your list. If the source has multiple APK variants, you'll be prompted to pick one.
+  </Step>
+  <Step title="Install the app">
+    On the app's detail page, tap **Install**. Obtainium downloads the APK and triggers Android's installation prompt. Tap **Install** in the Android dialog to complete the installation.
 
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
+    If you have Shizuku set up, installation happens silently without the Android prompt. See [Silent installs with Shizuku](/advanced/shizuku) for details.
+  </Step>
+  <Step title="Enable background updates">
+    Go to **Settings** (bottom navigation) and find **Background update checking interval**. Set it to your preferred frequency — anywhere from 15 minutes to 30 days, or keep it as "Never" for manual-only checks.
 
-### Step 3: Go live
+    Obtainium will now check for updates in the background and send you a notification when a new version is available.
+  </Step>
+</Steps>
 
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
+## What to explore next
 
 <CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
+  <Card title="Adding apps" icon="plus" href="/guides/adding-apps">
+    Learn all the ways to add apps: by URL, search, crowdsourced configs, and deep links
+  </Card>
+  <Card title="Managing apps" icon="list-check" href="/guides/managing-apps">
+    Organize with categories, pin apps, bulk-update, and more
+  </Card>
+  <Card title="Supported sources" icon="globe" href="/sources/overview">
+    Explore all 25+ sources Obtainium supports
+  </Card>
+  <Card title="Advanced app settings" icon="gear" href="/advanced/app-settings">
+    Configure version detection, APK filters, and per-app overrides
+  </Card>
 </CardGroup>
-
-<Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
-</Note>

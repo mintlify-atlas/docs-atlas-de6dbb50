@@ -1,0 +1,89 @@
+---
+title: "F-Droid and IzzyOnDroid app sources"
+description: "Add apps from the official F-Droid repository, any third-party F-Droid-compatible repo, and IzzyOnDroid using Obtainium's built-in F-Droid sources."
+---
+
+F-Droid is an open-source Android app repository that hosts free and open-source apps. Obtainium supports the official F-Droid repository, any compatible third-party F-Droid repository, and IzzyOnDroid — a curated repository that hosts apps not yet accepted into official F-Droid. All three sources use the F-Droid package API to fetch version and APK information.
+
+## Official F-Droid
+
+The **F-Droid** source connects to `f-droid.org` and lets you add apps by their package ID or by searching. Obtainium calls the F-Droid API to determine the latest version and constructs the APK download URL from the repo.
+
+**URL format:** `https://f-droid.org/packages/org.example.appid/`
+
+<Steps>
+  <Step title="Find the app on F-Droid">
+    Go to [f-droid.org](https://f-droid.org) and search for the app you want. Open its page — the URL will look like `https://f-droid.org/packages/org.example.appid/`.
+  </Step>
+  <Step title="Copy the app URL">
+    Copy the full URL from your browser's address bar.
+  </Step>
+  <Step title="Paste into Obtainium">
+    Tap **Add app** in Obtainium and paste the URL. Obtainium detects the F-Droid source automatically.
+  </Step>
+  <Step title="Configure options and add">
+    Optionally expand **Additional options** to configure version filtering. Tap **Add** to finish.
+  </Step>
+</Steps>
+
+<Note>
+  F-Droid repos may contain multiple APKs for the same version (one per `versionCode`). Obtainium tries to select the APK with the suggested `versionCode` by default. You can change this behavior with the **Auto-select highest versionCode APK** option.
+</Note>
+
+### Per-app settings
+
+| Setting | Default | Description |
+|---|---|---|
+| **Filter versions by regular expression** | — | Only consider version names that match this regex |
+| **Try selecting suggested versionCode APK** | On | Prefer the APK whose `versionCode` matches F-Droid's suggested code |
+| **Auto-select highest versionCode APK** | Off | Always pick the APK with the highest `versionCode` |
+
+## Third-party F-Droid repositories
+
+Many projects host their own F-Droid-compatible repositories outside of the official `f-droid.org` server. You can add apps from any such repo by pasting the repo base URL. Obtainium auto-detects URLs matching the F-Droid repository format.
+
+**Example:** `https://apt.izzysoft.de/fdroid/` (IzzyOnDroid's repo endpoint, usable as a third-party F-Droid repo)
+
+<Steps>
+  <Step title="Find the repo URL">
+    Locate the base URL of the F-Droid-compatible repository. This is often published by the app developer in their README or on their website. The URL typically ends with `/fdroid/`, `/repo/`, or similar.
+  </Step>
+  <Step title="Paste the repo URL into Obtainium">
+    Tap **Add app** and paste the repo URL. Obtainium detects it as an **F-Droid third-party repo** source.
+  </Step>
+  <Step title="Enter the app ID or name">
+    Because a repo can contain many apps, you must specify which one you want. Enter the app's package ID (e.g. `com.example.myapp`) or its display name in the **App ID or name** field.
+  </Step>
+  <Step title="Add the app">
+    Tap **Add**. Obtainium fetches the repo's `index.xml`, finds the matching app, and extracts the latest APK details.
+  </Step>
+</Steps>
+
+<Note>
+  Third-party F-Droid repos are not searched automatically. You must enter the app ID or name manually. If the repo URL already includes an `appId` query parameter (e.g. from a shared link), the field is pre-filled.
+</Note>
+
+### Per-app settings for third-party repos
+
+| Setting | Default | Description |
+|---|---|---|
+| **App ID or name** | (required) | The package ID or display name of the app within the repo |
+| **Pick highest version code** | Off | When multiple APKs share the same version name, pick the one with the highest `versionCode` |
+| **Try selecting suggested versionCode APK** | On | Prefer the APK whose `versionCode` matches the repo's suggested code |
+
+## IzzyOnDroid
+
+[IzzyOnDroid](https://android.izzysoft.de/) is a curated F-Droid-compatible repository maintained by IzzyOnDroid that hosts many apps not yet accepted into the official F-Droid repo. Obtainium has a dedicated **IzzyOnDroid** source that connects to `android.izzysoft.de` and supports app search.
+
+**URL format:** `https://android.izzysoft.de/repo/apk/com.example.appid`  
+**Alternative:** `https://apt.izzysoft.de/fdroid/index/apk/com.example.appid`
+
+<Tip>
+  IzzyOnDroid often has apps that are not in the official F-Droid repository — including apps that use non-free dependencies or are pending F-Droid review. It is a good first place to check when an app is not found on `f-droid.org`.
+</Tip>
+
+The IzzyOnDroid source shares its per-app settings with the official F-Droid source (version filtering, versionCode selection). You can also search IzzyOnDroid directly from the **Add app** screen using the search box.
+
+## Cloudflare F-Droid migration
+
+Older versions of Obtainium included a separate source for `cloudflare.f-droid.org`. That source has been removed. If you have apps configured with a `cloudflare.f-droid.org` URL, Obtainium automatically migrates them to use the standard **F-Droid** source with the correct URL on the next update check.

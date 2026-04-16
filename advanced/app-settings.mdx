@@ -1,0 +1,128 @@
+---
+title: "Per-app settings and options in Obtainium"
+description: "Configure version detection, APK filtering, install behavior, notifications, and metadata overrides individually for each app tracked in Obtainium."
+---
+
+Each app tracked by Obtainium has its own dedicated settings page, accessible by opening the app's detail view and tapping the settings or edit icon. These per-app settings let you control how Obtainium detects versions, selects APKs, installs updates, and displays information — independently for each tracked app.
+
+## Version detection settings
+
+<AccordionGroup>
+  <Accordion title="Track-only (trackOnly)">
+    When enabled, Obtainium monitors the app's source for new releases and reports available updates, but does not download or install anything. This is useful for apps you want to stay informed about without automating installation.
+
+    <Note>
+      Track-only apps can be marked as updated manually from the app detail page or from a multi-select action on the main app list. Obtainium will not prompt you to install a track-only app.
+    </Note>
+  </Accordion>
+
+  <Accordion title="Reconcile version string with version detected from OS (versionDetection)">
+    When enabled (the default), Obtainium compares the version string from the release source against the version the Android OS reports for the installed app. This prevents false update notifications when the version formats differ slightly.
+
+    Disable this if the source and OS version strings are formatted so differently that comparison always fails or always reports an update that is not real.
+  </Accordion>
+
+  <Accordion title="Trim version string with regex (versionExtractionRegEx)">
+    A regular expression applied to the raw version string fetched from the source, used to extract only the meaningful version number before any comparison.
+
+    For example, if a release is tagged `release-v1.2.3-beta`, a regex of `[\d.]+` extracts `1.2.3`.
+
+    The **Match group to use** field (`matchGroupToUse`) specifies which capture group to use as the result. The default is `$0` (the entire match). Set it to `$1`, `$2`, and so on to use a specific capture group.
+
+    <Tip>
+      Use this setting whenever an app's release tags include prefixes, suffixes, or extra metadata that cause Obtainium to misidentify the version. A regex like `\d+\.\d+(\.\d+)?` reliably extracts standard three-part version numbers from most tag formats.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Use release date as version string (releaseDateAsVersion)">
+    Replaces the version string with the release date (a pseudo-version). This is intended only for apps where the source does not expose a usable version number but a release date is available.
+
+    Enabling this option causes version detection to stop using the app's actual version number. Obtainium will report an update whenever a newer release date is detected.
+  </Accordion>
+
+  <Accordion title="Use app versionCode as OS-detected version (useVersionCodeAsOSVersion)">
+    Instructs Obtainium to use the Android `versionCode` integer (rather than `versionName`) when reading the installed version from the OS. Some apps use unconventional `versionName` strings while keeping a monotonically increasing `versionCode`, making this the more reliable comparison target.
+  </Accordion>
+</AccordionGroup>
+
+## APK selection settings
+
+<AccordionGroup>
+  <Accordion title="Filter APKs by regular expression (apkFilterRegEx)">
+    A regular expression matched against APK filenames in the release. Only APKs whose filename matches the regex are offered for download or installation.
+
+    Use this to restrict which APK variant Obtainium selects when a release contains multiple files (for example, different architectures or feature splits).
+  </Accordion>
+
+  <Accordion title="Invert regex filter (invertAPKFilter)">
+    Reverses the APK regex filter so that APKs whose filenames match the expression are excluded rather than included. Combine with `apkFilterRegEx` to block specific variants.
+  </Accordion>
+
+  <Accordion title="Attempt to filter APKs by CPU architecture (autoApkFilterByArch)">
+    When enabled (the default), Obtainium reads the device's supported CPU architectures (`arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`) and automatically removes APK files that do not match any of them.
+
+    Disable this setting if the app ships universal APKs that do not include architecture names in their filenames, or if auto-detection is incorrectly filtering out the correct APK.
+  </Accordion>
+
+  <Accordion title="Preferred APK index (preferredApkIndex)">
+    When more than one APK remains after filtering, Obtainium selects the last one in the list by default. The preferred APK index tracks which item was last manually selected in the APK picker. Obtainium remembers this selection for future updates so you do not need to re-select the correct APK each time.
+  </Accordion>
+</AccordionGroup>
+
+## Install behavior settings
+
+<AccordionGroup>
+  <Accordion title="Set Google Play as installation source (shizukuPretendToBeGooglePlay)">
+    When Shizuku is enabled globally, this per-app option makes Obtainium report `com.android.vending` (Google Play) as the installer identity to Android. Some apps enforce that they were installed through Play and refuse to function otherwise; enabling this option satisfies that check.
+
+    See [Silent installs with Shizuku](/advanced/shizuku) for setup instructions.
+  </Accordion>
+
+  <Accordion title="Allow insecure HTTP requests (allowInsecure)">
+    Permits Obtainium to fetch release information and download APKs over plain HTTP connections for this app. Only enable this for sources that do not support HTTPS or where certificate verification cannot succeed.
+  </Accordion>
+
+  <Accordion title="Refresh app details before download (refreshBeforeDownload)">
+    Forces Obtainium to re-fetch the latest release information from the source immediately before downloading, rather than using previously cached data. This can help when release assets change after initial detection.
+  </Accordion>
+</AccordionGroup>
+
+## Notification settings
+
+<AccordionGroup>
+  <Accordion title="Exempt from background updates (exemptFromBackgroundUpdates)">
+    Excludes this app from background update checks. Obtainium will not poll the source for new releases during scheduled background runs. You can still check for updates manually from the app detail page.
+  </Accordion>
+
+  <Accordion title="Skip update notifications (skipUpdateNotifications)">
+    Suppresses the update-available notification for this app even when a new release is detected. The update still appears in the Obtainium app list, but you will not receive a system notification.
+  </Accordion>
+</AccordionGroup>
+
+## Metadata overrides
+
+<AccordionGroup>
+  <Accordion title="App name (appName)">
+    Overrides the display name shown for this app in Obtainium. Useful when the name fetched from the source is truncated, formatted awkwardly, or uses a different variant than you prefer.
+  </Accordion>
+
+  <Accordion title="Author (appAuthor)">
+    Overrides the author or developer name displayed alongside the app. Set this when the source does not expose an author or returns an incorrect value.
+  </Accordion>
+
+  <Accordion title="About (about)">
+    A free-text description field for the app. Obtainium does not fetch descriptions from sources automatically; use this field to add your own notes or a summary for reference.
+  </Accordion>
+</AccordionGroup>
+
+## ZIP handling
+
+<AccordionGroup>
+  <Accordion title="Include ZIP files (includeZips)">
+    For sources that publish APKs inside ZIP archives, enabling this option adds `.zip` files to the list of downloadable assets. Obtainium will unpack the ZIP and look for an APK inside it.
+  </Accordion>
+
+  <Accordion title="Filter APKs inside ZIP (zippedApkFilterRegEx)">
+    A regular expression matched against APK filenames found inside a downloaded ZIP. Use this to select the correct APK when a ZIP contains multiple APK files.
+  </Accordion>
+</AccordionGroup>

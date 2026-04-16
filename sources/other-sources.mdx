@@ -1,0 +1,166 @@
+---
+title: "Alternative and specialty app sources"
+description: "Add apps from APKPure, Aptoide, direct APK links, the HTML fallback, APKMirror (track-only), regional stores, Jenkins, and app-specific sources."
+---
+
+Beyond the major open-source forges and F-Droid ecosystem, Obtainium supports a range of alternative stores, direct APK links, and a generic HTML fallback for sites that don't match any other source. This page covers all remaining sources, grouped by whether they support full downloads or tracking only.
+
+<Warning>
+  Third-party APK sources such as APKPure, Aptoide, and similar stores re-host APKs from developers. The APKs may be signed differently from the official developer release. Always verify the certificate fingerprint of an app after installing it if you care about authenticity.
+</Warning>
+
+<Tabs>
+  <Tab title="Download sources">
+
+## Direct APK link
+
+The **Direct APK link** source lets you paste a permanent URL that points directly to an `.apk` file. Obtainium downloads the file each time it checks for updates and detects changes using a hash of the file or its `ETag` header.
+
+Because the URL is fixed, standard version detection does not apply. Obtainium generates a **pseudo-version** based on a partial hash of the downloaded APK.
+
+**URL format:** Any URL ending in `.apk`
+
+<Note>
+  The pseudo-version displayed for direct APK link apps is derived from a hash of the file content (or the URL itself, depending on your setting). It changes whenever the file changes, allowing Obtainium to detect updates even when the URL stays the same.
+
+  Available pseudo-versioning methods:
+  - **Partial APK hash** (default) — hash of the first portion of the APK file
+  - **ETag** — uses the server's `ETag` HTTP response header
+</Note>
+
+---
+
+## HTML source (fallback)
+
+The **HTML** source is Obtainium's most flexible and most manual option. It fetches any URL that returns an HTML page (or JSON with embedded URLs), then searches for APK links using configurable regex filters.
+
+Obtainium selects the HTML source automatically when no other source matches the URL. It is always the last source tried.
+
+<AccordionGroup>
+  <Accordion title="How do I configure the HTML source?">
+
+    When adding an app using the HTML source, the following settings are available under **Additional options**:
+
+    **Intermediate links**
+
+    Some download pages require navigating through one or more intermediate pages before reaching the final APK link. Each intermediate link step lets you specify:
+
+    - **Filter for an intermediate link** — a regex applied to links on the current page to find the next page to visit
+    - **Filter links by link text** — match the regex against link text instead of the URL
+    - **Attempt to filter links by CPU architecture** — auto-select the link matching your device's ABI
+
+    **APK link filter**
+
+    On the final page, configure how Obtainium identifies APK links:
+
+    - **Custom APK link filter** — a regex applied to link URLs (default: matches any `.apk` link). Example: `download/(android|mobile)/.*\.apk$`
+    - **Filter links by link text** — match the regex against link text instead of link URLs
+    - **Match links outside `<a>` tags** — also scan raw text and JSON for URLs
+    - **Skip sorting** — use links in document order instead of sorting alphabetically
+    - **Take first link** — use the first match instead of the last (reverses sort order)
+    - **Sort by only the last segment of the link** — sort by filename rather than full URL
+
+    **Version extraction**
+
+    By default, the HTML source cannot detect version numbers and uses a pseudo-version. To enable version detection:
+
+    - **Version string extraction regex** — a regex applied to the APK URL (or the whole page if the option below is enabled) to extract a version string
+    - **Match group to use** — the capture group index to use from the regex (default: `$0`)
+    - **Apply regex to entire page** — run the version regex against the full page source instead of just the APK URL
+
+    **Pseudo-versioning fallback**
+
+    If version extraction is not configured or fails, Obtainium falls back to pseudo-versioning:
+
+    - **Partial APK hash** (default) — hash of the first portion of the APK
+    - **APK link hash** — hash of the APK URL string
+    - **ETag** — use the server's `ETag` header
+
+    **Request headers**
+
+    You can add custom HTTP request headers — for example to set a `User-Agent` or pass an `Authorization` token. Obtainium pre-populates a mobile browser `User-Agent` by default.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## APKPure
+
+APKPure is a third-party APK mirror that hosts apps from the Google Play ecosystem.
+
+**URL format:** `https://apkpure.net/app-name/com.example.appid`
+
+| Setting | Default | Description |
+|---|---|---|
+| **Fallback to older releases** | On | If the latest version has no compatible APK, try older ones |
+| **Stay one version behind latest** | Off | Track the second-most-recent version |
+| **Auto-select first of multiple APKs** | On | Pick only the first APK when a version has multiple variants |
+
+---
+
+## Aptoide
+
+Aptoide is a third-party Android app store. Obtainium supports adding apps from `aptoide.com`.
+
+---
+
+## Uptodown
+
+Uptodown is a long-running third-party app store. Obtainium supports adding apps from `uptodown.com`.
+
+---
+
+## Jenkins
+
+The **Jenkins** source supports tracking build artifacts from Jenkins CI/CD jobs. Use it for apps whose developers publish APKs as Jenkins build artifacts rather than through a release system.
+
+Paste the URL of the Jenkins job page. Obtainium fetches the latest successful build and looks for APK artifacts.
+
+  </Tab>
+  <Tab title="Track-only sources">
+
+## APKMirror
+
+[APKMirror](https://apkmirror.com) is a trusted APK hosting site operated by Android Police. Obtainium can track releases on APKMirror but **cannot download APKs** from it — APKMirror does not provide direct download links. Apps added from APKMirror are always set to **track-only** mode.
+
+**URL format:** `https://www.apkmirror.com/apk/developer-name/app-name/`
+
+When a new release is detected, Obtainium notifies you. You must then visit APKMirror manually to download the APK.
+
+| Setting | Default | Description |
+|---|---|---|
+| **Fallback to older releases** | On | If the latest release item doesn't match filters, check older ones |
+| **Filter release titles by regular expression** | — | Only track releases whose title matches this regex |
+
+  </Tab>
+  <Tab title="Regional sources">
+
+## Regional and language-specific sources
+
+Obtainium includes sources for several regional app stores. These work the same way as other sources: paste the app URL and Obtainium fetches the latest APK.
+
+| Source | URL | Notes |
+|---|---|---|
+| Huawei AppGallery | `appgallery.huawei.com` | Huawei's official app store |
+| Tencent App Store | `sj.qq.com` | Chinese app store operated by Tencent |
+| vivo App Store (CN) | `h5.appstore.vivo.com.cn` | vivo's Chinese regional store |
+| RuStore | `rustore.ru` | Russian app store operated by VK |
+| Farsroid | `farsroid.com` | Persian-language APK site |
+| CoolApk | `coolapk.com` | Chinese Android community and app store |
+| RockMods | `rockmods.net` | |
+| LiteAPKs | `liteapks.com` | |
+| APK4Free | `apk4free.net` | |
+
+  </Tab>
+  <Tab title="App-specific">
+
+## Telegram App
+
+The **Telegram App** source is a dedicated source for the official Telegram client. It fetches releases from `telegram.org` directly. Use it instead of the HTML fallback for more reliable Telegram tracking.
+
+## Neutron Code
+
+The **Neutron Code** source is a dedicated source for the Neutron Code app, hosted at `neutroncode.com`.
+
+  </Tab>
+</Tabs>

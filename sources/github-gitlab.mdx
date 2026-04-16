@@ -1,0 +1,201 @@
+---
+title: "GitHub, GitLab, and Forgejo sources"
+description: "Add apps from GitHub, GitLab, Forgejo, Codeberg, and SourceHut — including PAT setup, rate limit details, and self-hosted instance support."
+---
+
+GitHub, GitLab, Forgejo, and SourceHut are the four open-source forge sources built into Obtainium. They all work by querying the release API of the respective platform, extracting APK assets, and presenting them for download. Each source has its own authentication options and per-app settings.
+
+<Tabs>
+  <Tab title="GitHub">
+
+## GitHub
+
+GitHub is the most commonly used source in Obtainium. Obtainium calls the GitHub REST API to list releases and their assets, then filters for `.apk` and `.xapk` files.
+
+**URL format:** `https://github.com/owner/repo`
+
+<Steps>
+  <Step title="Copy the repository URL">
+    Navigate to the GitHub repository page for the app you want to add — for example, `https://github.com/signalapp/Signal-Android`. Copy the URL from your browser.
+  </Step>
+  <Step title="Paste into Obtainium">
+    Open Obtainium and tap **Add app**. Paste the URL into the **App source URL** field. Obtainium detects the GitHub source automatically.
+  </Step>
+  <Step title="Configure per-app options">
+    Expand **Additional options** to configure GitHub-specific settings such as prerelease inclusion, release title filtering, and sort method.
+  </Step>
+  <Step title="Add the app">
+    Tap **Add**. Obtainium fetches the latest release and shows you available APK assets.
+  </Step>
+</Steps>
+
+### Rate limiting
+
+GitHub's API imposes rate limits on unauthenticated requests:
+
+| Authentication | Rate limit |
+|---|---|
+| None (unauthenticated) | 60 requests per hour |
+| Personal access token (PAT) | 5,000 requests per hour |
+
+<Warning>
+  Without a PAT, Obtainium can hit the 60 req/hr limit quickly if you track many GitHub apps or check for updates frequently. Add a PAT in **Settings → Source-specific → GitHub** to avoid this.
+</Warning>
+
+### Source-level settings
+
+These settings apply globally to all GitHub apps. Configure them in **Settings → Source-specific → GitHub**.
+
+| Setting | Description |
+|---|---|
+| **GitHub personal access token** | A PAT used to authenticate API requests and increase the rate limit to 5,000 req/hr |
+| **GitHub request proxy** | A hostname for a `sky22333/hubproxy`-compatible GitHub proxy (e.g. `gh-proxy.org`). Useful for regions with restricted GitHub access. When a proxy is set, the PAT is not sent. |
+| **Check if repository was moved** | Detects if a repo was renamed or transferred (makes one extra API call per check) |
+
+<AccordionGroup>
+  <Accordion title="How do I add a GitHub personal access token?">
+    1. Go to [github.com/settings/tokens](https://github.com/settings/tokens) and sign in.
+    2. Click **Generate new token** → **Generate new token (classic)**.
+    3. Give the token a name (e.g. "Obtainium") and set an expiry.
+    4. For public repositories, no scopes are required. Select no checkboxes.
+    5. Click **Generate token** and copy the token string.
+    6. In Obtainium, open **Settings → Source-specific → GitHub** and paste the token into the **GitHub personal access token** field.
+
+    The token is stored locally on your device and is only sent to `api.github.com` (or your configured proxy).
+  </Accordion>
+</AccordionGroup>
+
+### Per-app settings
+
+These settings are available per app when adding or editing a GitHub app.
+
+| Setting | Default | Description |
+|---|---|---|
+| **Include prereleases** | Off | Include GitHub releases marked as pre-release |
+| **Fallback to older releases** | On | If the latest release has no APK, try older ones |
+| **Filter release titles by regular expression** | — | Only consider releases whose title matches this regex |
+| **Filter release notes by regular expression** | — | Only consider releases whose notes match this regex |
+| **Verify the "latest" tag** | Off | Make an extra API call to confirm the "latest" tag |
+| **Sort method** | Release date | How Obtainium ranks releases: by date, smart name, name, or unsorted |
+| **Use release title as version string** | Off | Use the release title instead of the tag name as the version |
+| **Use latest asset upload as release date** | Off | Use the most recently uploaded asset's date instead of the release publish date |
+| **Include ZIP files** | Off | Include `.zip` assets in addition to `.apk` and `.xapk` |
+
+  </Tab>
+  <Tab title="GitLab">
+
+## GitLab
+
+Obtainium supports GitLab repositories hosted at `gitlab.com` and, via the **Override source** feature, any self-hosted GitLab instance. Obtainium uses the GitLab REST API to fetch releases and their linked assets.
+
+**URL format:** `https://gitlab.com/owner/repo`
+
+<Steps>
+  <Step title="Copy the repository URL">
+    Navigate to the GitLab repository — for example, `https://gitlab.com/fdroid/fdroidclient`. Copy the URL from your browser.
+  </Step>
+  <Step title="Paste into Obtainium">
+    Tap **Add app** in Obtainium and paste the URL. The GitLab source is detected automatically for `gitlab.com` URLs.
+  </Step>
+  <Step title="Add the app">
+    Tap **Add**. Obtainium calls the GitLab API for the project's releases and extracts linked APK assets.
+  </Step>
+</Steps>
+
+### Source-level settings
+
+Configure in **Settings → Source-specific → GitLab**.
+
+| Setting | Description |
+|---|---|
+| **GitLab personal access token** | A PAT used to authenticate API requests and access private projects |
+
+### Per-app settings
+
+| Setting | Default | Description |
+|---|---|---|
+| **Fallback to older releases** | On | If the latest release has no APK, try older ones |
+
+### Self-hosted GitLab instances
+
+Obtainium only auto-detects `gitlab.com` URLs. To use a self-hosted GitLab instance:
+
+1. Paste the repository URL (e.g. `https://gitlab.example.com/owner/repo`).
+2. Open the **Override source** dropdown.
+3. Select **GitLab**.
+4. Tap **Add**.
+
+<Note>
+  When using Override source for a self-hosted instance, the GitLab PAT you configured in Settings is not used automatically. Enter the PAT in the **Additional options** for that specific app instead.
+</Note>
+
+  </Tab>
+  <Tab title="Forgejo / Codeberg">
+
+## Forgejo and Codeberg
+
+[Codeberg](https://codeberg.org) is a popular Forgejo instance. Obtainium has a dedicated source for Codeberg that uses the Forgejo API (which is compatible with the Gitea API).
+
+**URL format:** `https://codeberg.org/owner/repo`
+
+<Steps>
+  <Step title="Copy the Codeberg URL">
+    Navigate to the Codeberg repository — for example, `https://codeberg.org/Aman/AmazeFileManager`. Copy the URL.
+  </Step>
+  <Step title="Paste into Obtainium">
+    Tap **Add app** and paste the URL. Obtainium auto-detects the Forgejo (Codeberg) source for `codeberg.org` URLs.
+  </Step>
+  <Step title="Add the app">
+    Tap **Add**. Obtainium calls the Forgejo API for releases and downloads the APK.
+  </Step>
+</Steps>
+
+### Other Forgejo instances
+
+For Forgejo instances other than Codeberg (e.g. `codeberg.org` subdomains or entirely different hosts):
+
+1. Paste the repository URL.
+2. Open the **Override source** dropdown.
+3. Select **Forgejo (Codeberg)**.
+4. Tap **Add**.
+
+### Per-app settings
+
+The Codeberg/Forgejo source shares its per-app settings with GitHub:
+
+| Setting | Default | Description |
+|---|---|---|
+| **Include prereleases** | Off | Include releases marked as pre-release |
+| **Fallback to older releases** | On | If the latest release has no APK, try older ones |
+| **Filter release titles by regular expression** | — | Only consider releases whose title matches this regex |
+| **Sort method** | Release date | How Obtainium ranks releases |
+
+  </Tab>
+  <Tab title="SourceHut">
+
+## SourceHut
+
+SourceHut (`git.sr.ht`) is a minimalist open-source forge. Obtainium reads the RSS feed of refs (tags) for a repository and then scrapes the linked ref page for APK files.
+
+**URL format:** `https://git.sr.ht/~user/repo`
+
+<Steps>
+  <Step title="Copy the SourceHut URL">
+    Navigate to the repository on SourceHut — for example, `https://git.sr.ht/~username/myapp`. Copy the URL.
+  </Step>
+  <Step title="Paste into Obtainium">
+    Tap **Add app** and paste the URL. Obtainium auto-detects the SourceHut source for `git.sr.ht` URLs.
+  </Step>
+  <Step title="Add the app">
+    Tap **Add**. Obtainium fetches the RSS feed of refs and looks for APK links on the most recent release page.
+  </Step>
+</Steps>
+
+### Per-app settings
+
+| Setting | Default | Description |
+|---|---|---|
+| **Fallback to older releases** | On | If the latest ref page has no APK, check the next most recent |
+
+  </Tab>
+</Tabs>

@@ -1,0 +1,78 @@
+---
+title: "Automatic background update checking"
+description: "Configure how often Obtainium checks for updates in the background, understand the notifications it sends, and handle battery optimization that may interfere."
+---
+
+Obtainium can check for new app releases automatically at a regular interval without you having to open the app. When an update is found, you receive a notification. Depending on your configuration, Obtainium may also install updates in the background without any interaction required.
+
+## How background update checking works
+
+Background update checking is handled by a periodic task registered with the Android job scheduler. At the configured interval, Obtainium contacts each source and compares the latest release to the installed version. If newer releases are found, Obtainium sends a notification.
+
+You can optionally enable **background updates**, which allows Obtainium to also download and install updates automatically. Background installs require either Android 11 or later, or Shizuku/Dhizuku. The outcome of a background install can only be confirmed when you open Obtainium — check the **Apps** screen after receiving an "App updates attempted" notification to verify results.
+
+## Configuring the interval
+
+<Steps>
+  <Step title="Open Settings">
+    Navigate to the **Settings** screen from the bottom navigation bar.
+  </Step>
+  <Step title="Adjust the interval slider">
+    Under the **Updates** section, drag the **Background update checking interval** slider to your preferred frequency. The available intervals are:
+
+    - Never — manual only
+    - 15 minutes
+    - 30 minutes
+    - 1 hour
+    - 2 hours
+    - 3 hours
+    - 6 hours
+    - 12 hours
+    - 1 day
+    - 3 days
+    - 7 days
+    - 14 days
+    - 30 days
+
+    The selected interval is shown above the slider as you drag it.
+  </Step>
+  <Step title="Enable background updates (optional)">
+    Once the interval is set to anything other than **Never**, you can toggle **Enable background updates** to allow Obtainium to install updates automatically. You can also enable **Use a foreground service for update checking** for more reliable execution at the cost of slightly higher battery use.
+  </Step>
+  <Step title="Set connection and charging constraints (optional)">
+    With background updates enabled, you can restrict them to run only on Wi-Fi or only while the device is charging, using the **Disable background updates when not on Wi-Fi** and **Disable background updates when not charging** toggles.
+  </Step>
+</Steps>
+
+<Warning>
+Android's battery optimization can prevent background tasks from running reliably. If you notice that background checks are not happening at the expected interval, go to your device's **Battery** or **App info** settings and add Obtainium to the unrestricted or excluded apps list. The exact path varies by device manufacturer.
+</Warning>
+
+## Notifications
+
+Obtainium uses distinct notification channels for each event type, so you can control them individually in Android's notification settings.
+
+| Notification | When it appears |
+|---|---|
+| **Updates available** | One or more tracked apps have a newer version available |
+| **Apps updated** | Background update installs completed successfully |
+| **App updates attempted** | Background update installs were attempted; open Obtainium to confirm results |
+| **Error checking for updates** | The background check failed to run or encountered an error |
+| **Complete app installation** | Obtainium must be opened to finish installing an update that could not be completed in the background |
+| **Checking for updates** | Transient notification shown while a background check is in progress |
+
+## Additional update settings
+
+**Check for updates on startup** — Runs an update check automatically each time you open Obtainium, regardless of the background interval.
+
+**Check for updates on opening an app detail page** — Refreshes version information for a single app whenever you navigate to its detail page.
+
+**Only check installed and track-only apps for updates** — Skips update checks for apps added to Obtainium but not yet installed on the device.
+
+## Exempting specific apps
+
+If you want background update checking to skip a particular app — for example, a large app you prefer to update manually — you can exempt it on a per-app basis.
+
+<Tip>
+Open the app's detail page, tap **Additional options**, and enable **Exempt from background updates**. The app will still appear in manual update checks; only the automatic background check is skipped.
+</Tip>

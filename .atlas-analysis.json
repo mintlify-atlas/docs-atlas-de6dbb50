@@ -1,0 +1,82 @@
+{
+  "projectType": "saas",
+  "projectName": "Obtainium",
+  "projectDescription": "An Android app that lets you install and update apps directly from their source repositories and release pages, bypassing app stores.",
+  "theme": "almond",
+  "primaryColor": "#6137b3",
+  "lightColor": "#382285",
+  "darkColor": "#9052d3",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Using Obtainium",
+            "pages": [
+              "guides/adding-apps",
+              "guides/managing-apps",
+              "guides/background-updates",
+              "guides/import-export"
+            ]
+          },
+          {
+            "group": "App Sources",
+            "pages": [
+              "sources/overview",
+              "sources/github-gitlab",
+              "sources/fdroid",
+              "sources/other-sources"
+            ]
+          },
+          {
+            "group": "Advanced",
+            "pages": [
+              "advanced/app-settings",
+              "advanced/shizuku",
+              "advanced/apk-filtering",
+              "advanced/troubleshooting"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/faq",
+              "reference/changelog"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Install and update Android apps directly from GitHub, GitLab, F-Droid, and 20+ other sources",
+    "Background update checking with configurable intervals and push notifications",
+    "APK filtering by CPU architecture, regex, and other criteria",
+    "App categorization and sorting",
+    "Import/export app lists (JSON, URL list, OPML, F-Droid repo)",
+    "Track-only mode for monitoring apps without installing",
+    "Shizuku integration for silent background installs",
+    "Material You dynamic theming with custom color support",
+    "30+ supported languages via easy_localization"
+  ],
+  "publicApiSurface": [
+    "AppSource (abstract class for implementing new sources)",
+    "APKDetails (version, apkUrls, names, releaseDate, changeLog)",
+    "App (id, url, author, name, installedVersion, latestVersion, additionalSettings)",
+    "SourceProvider.sources (list of all supported AppSource implementations)",
+    "SourceProvider.getSource(url) — resolve source from URL",
+    "SourceProvider.getApp(source, url, additionalSettings) — fetch app metadata",
+    "AppSource.getLatestAPKDetails(standardUrl, additionalSettings) — fetch release info",
+    "AppSource.combinedAppSpecificSettingFormItems — per-source configuration UI",
+    "MassAppUrlSource.getUrlsWithDescriptions(args) — bulk URL import (e.g. GitHub Stars)"
+  ]
+}
